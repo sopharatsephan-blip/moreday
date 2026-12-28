@@ -3,6 +3,17 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem('agt-theme');
+        var d = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+        if (t === 'dark' || (!t && d)) {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) {}
+    })();
+  </script>
   <title>รีวิว ผลงานการติดตั้งโซล่าเซลล์ & แบตเตอรี่ & กังหันลม | บริษัท แอโร กรีน เทคส์ จำกัด</title>
   <meta name="description" content="ชมภาพผลงานการติดตั้งจริง ระบบโซลาร์เซลล์ แบตเตอรี่ Moreday ESS และกังหันลมผลิตไฟฟ้า บ้าน อาคาร โรงงานทั่วภาคใต้ โดย บริษัท แอโร กรีน เทคส์ จำกัด">
 
@@ -16,6 +27,7 @@
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = {
+      darkMode: 'class',
       theme: {
         extend: {
           fontFamily: {
@@ -34,6 +46,8 @@
       }
     }
   </script>
+  <link rel="stylesheet" href="theme.css" />
+  <script src="theme.js" defer></script>
 </head>
 <body class="bg-white text-slate-800 antialiased font-sans flex flex-col min-h-screen">
 
@@ -340,9 +354,12 @@
 
         <!-- Right Side: Phone Icon Only (EV Power Energy Style) -->
         <div class="flex items-center gap-2.5 flex-shrink-0">
-          <a href="tel:074000000" class="w-9 h-9 rounded-full border border-slate-200 flex items-center justify-center text-slate-600 hover:border-green-600 hover:text-green-600 hover:bg-green-50/50 transition-colors flex-shrink-0 shadow-xs" title="โทรสอบถาม 074-XXX-XXX" aria-label="โทรสอบถาม">
+          <a href="tel:0922541196" class="w-9 h-9 rounded-full border border-slate-200 flex items-center justify-center text-slate-600 hover:border-green-600 hover:text-green-600 hover:bg-green-50/50 transition-colors flex-shrink-0 shadow-xs" title="โทรสอบถาม 092-254-1196" aria-label="โทรสอบถาม">
             <i class="fa-solid fa-phone text-xs"></i>
           </a>
+          <button id="theme-toggle-desktop" type="button" data-theme-toggle class="agt-theme-toggle w-9 h-9 rounded-full border border-slate-200 flex items-center justify-center text-slate-600 hover:border-green-600 hover:text-green-600 hover:bg-green-50/50 transition-colors flex-shrink-0 shadow-xs" title="สลับเป็นโหมดมืด" aria-label="สลับโหมดสว่าง/มืด" aria-pressed="false">
+            <i data-theme-icon class="fa-solid fa-moon text-xs"></i>
+          </button>
 
           <!-- Mobile Menu Toggle Button -->
           <button id="mobile-menu-btn" type="button" class="lg:hidden p-2 rounded-xl text-slate-700 hover:text-green-600 hover:bg-slate-100 focus:outline-none transition-colors" aria-label="เปิดเมนู">
@@ -419,6 +436,10 @@
       </div>
 
       <div class="pt-4 border-t border-slate-100 space-y-3">
+                <button id="theme-toggle-mobile" type="button" data-theme-toggle class="agt-theme-toggle w-full py-2.5 px-4 rounded-xl border border-slate-200 flex items-center justify-center gap-2 text-sm font-semibold text-slate-700 hover:border-green-600 hover:text-green-600 transition-colors" aria-label="สลับโหมดสว่าง/มืด" aria-pressed="false">
+          <i data-theme-icon class="fa-solid fa-moon text-xs"></i>
+          <span data-theme-label>สลับโหมดสว่าง/มืด</span>
+        </button>
         <a href="services.html#survey-form" class="block w-full py-3 text-center rounded-xl bg-green-600 text-white font-bold text-sm shadow-md">
           ขอใบเสนอราคาฟรี
         </a>
@@ -443,12 +464,12 @@
         <h1 class="text-2xl sm:text-4xl font-extrabold text-slate-900 mt-1 mb-2 tracking-tight">
           รีวิว ผลงานการติดตั้ง
         </h1>
-        <p class="text-xs sm:text-sm text-slate-500">
+        <p class="agt-muted text-xs sm:text-sm text-slate-500">
           87 ผลงาน · 1,218 รูปหน้างานจริง — บ้าน โรงงาน ธุรกิจ ทั่วประเทศ กดที่ผลงานเพื่อดูรูปทั้งหมด
         </p>
 
         <!-- Filter Card Box -->
-        <div class="mt-8 p-4 sm:p-6 bg-slate-50 rounded-2xl border border-slate-200/80 space-y-4">
+        <div class="agt-filter-panel mt-8 p-4 sm:p-6 bg-slate-50 rounded-2xl border border-slate-200/80 space-y-4">
           
           <!-- Row 1: Search Box + Type Pills -->
           <div class="flex flex-col lg:flex-row items-stretch lg:items-center gap-3">
@@ -461,16 +482,16 @@
 
             <!-- Type Filter Pills -->
             <div class="flex flex-wrap items-center gap-2" id="type-filter-group">
-              <button type="button" data-type="all" class="filter-type-btn px-4 py-2 rounded-full text-xs sm:text-sm font-bold bg-slate-900 text-white shadow-xs transition-all">
+              <button type="button" data-type="all" class="filter-type-btn agt-filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-bold bg-slate-900 text-white shadow-xs transition-all">
                 ทั้งหมด 87
               </button>
-              <button type="button" data-type="home" class="filter-type-btn px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-white border border-slate-200 text-slate-700 hover:border-green-500 hover:text-green-600 transition-all">
+              <button type="button" data-type="home" class="filter-type-btn agt-filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-white border border-slate-200 text-slate-700 hover:border-green-500 hover:text-green-600 transition-all">
                 บ้าน / ที่อยู่อาศัย 57
               </button>
-              <button type="button" data-type="business" class="filter-type-btn px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-white border border-slate-200 text-slate-700 hover:border-green-500 hover:text-green-600 transition-all">
+              <button type="button" data-type="business" class="filter-type-btn agt-filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-white border border-slate-200 text-slate-700 hover:border-green-500 hover:text-green-600 transition-all">
                 ธุรกิจ / โรงงาน 30
               </button>
-              <button type="button" data-type="wind-battery" class="filter-type-btn px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-white border border-slate-200 text-slate-700 hover:border-green-500 hover:text-green-600 transition-all">
+              <button type="button" data-type="wind-battery" class="filter-type-btn agt-filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-white border border-slate-200 text-slate-700 hover:border-green-500 hover:text-green-600 transition-all">
                 กังหันลม & แบตเตอรี่ 15
               </button>
             </div>
@@ -479,17 +500,17 @@
 
           <!-- Row 2: Size Filter Pills -->
           <div class="flex flex-wrap items-center gap-2 pt-2 border-t border-slate-200/60 text-xs" id="size-filter-group">
-            <span class="text-slate-400 font-medium mr-1">ขนาดระบบ:</span>
-            <button type="button" data-size="all" class="filter-size-btn px-3 py-1 rounded-md bg-green-600 text-white font-bold transition-all">
+            <span class="agt-muted text-slate-400 font-medium mr-1">ขนาดระบบ:</span>
+            <button type="button" data-size="all" class="filter-size-btn agt-filter-btn px-3 py-1 rounded-md bg-green-600 text-white font-bold transition-all">
               ทุกขนาด
             </button>
-            <button type="button" data-size="small" class="filter-size-btn px-3 py-1 rounded-md bg-white border border-slate-200 text-slate-600 hover:border-green-500 hover:text-green-600 transition-all">
+            <button type="button" data-size="small" class="filter-size-btn agt-filter-btn px-3 py-1 rounded-md bg-white border border-slate-200 text-slate-600 hover:border-green-500 hover:text-green-600 transition-all">
               ไม่เกิน 3 kW
             </button>
-            <button type="button" data-size="medium" class="filter-size-btn px-3 py-1 rounded-md bg-white border border-slate-200 text-slate-600 hover:border-green-500 hover:text-green-600 transition-all">
+            <button type="button" data-size="medium" class="filter-size-btn agt-filter-btn px-3 py-1 rounded-md bg-white border border-slate-200 text-slate-600 hover:border-green-500 hover:text-green-600 transition-all">
               5 kW
             </button>
-            <button type="button" data-size="large" class="filter-size-btn px-3 py-1 rounded-md bg-white border border-slate-200 text-slate-600 hover:border-green-500 hover:text-green-600 transition-all">
+            <button type="button" data-size="large" class="filter-size-btn agt-filter-btn px-3 py-1 rounded-md bg-white border border-slate-200 text-slate-600 hover:border-green-500 hover:text-green-600 transition-all">
               10 kW ขึ้นไป
             </button>
           </div>
@@ -881,11 +902,15 @@
             </li>
             <li class="flex items-center gap-2.5">
               <i class="fa-solid fa-phone text-green-600"></i>
-              <span>074-XXX-XXX (ฝ่ายบริการลูกค้า)</span>
+              <a href="tel:0922541196" class="hover:text-green-600 transition-colors">092-254-1196 (ฝ่ายบริการลูกค้า)</a>
             </li>
             <li class="flex items-center gap-2.5">
               <i class="fa-brands fa-line text-green-600"></i>
               <span>LINE: @aerogreentechs</span>
+            </li>
+            <li class="flex items-center gap-2.5">
+              <i class="fa-solid fa-envelope text-green-600"></i>
+              <a href="mailto:pakhawat.ins@gmail.com" class="hover:text-green-600 transition-colors break-all">pakhawat.ins@gmail.com</a>
             </li>
             <li class="flex items-center gap-2.5">
               <i class="fa-solid fa-clock text-green-600"></i>
@@ -957,14 +982,6 @@
   </div>
 
   <script>
-    // 1. Mobile Menu Toggle
-    const mobileBtn = document.getElementById('mobile-menu-btn');
-    const mobileMenu = document.getElementById('mobile-menu');
-    if (mobileBtn && mobileMenu) {
-      mobileBtn.addEventListener('click', () => {
-        mobileMenu.classList.toggle('hidden');
-      });
-    }
 
     // 2. Portfolio Interactive Filtering
     const searchInput = document.getElementById('search-input');
@@ -1005,9 +1022,9 @@
     typeButtons.forEach(btn => {
       btn.addEventListener('click', () => {
         typeButtons.forEach(b => {
-          b.className = 'filter-type-btn px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-white border border-slate-200 text-slate-700 hover:border-green-500 hover:text-green-600 transition-all';
+          b.className = 'filter-type-btn agt-filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-white border border-slate-200 text-slate-700 hover:border-green-500 hover:text-green-600 transition-all';
         });
-        btn.className = 'filter-type-btn px-4 py-2 rounded-full text-xs sm:text-sm font-bold bg-slate-900 text-white shadow-xs transition-all';
+        btn.className = 'filter-type-btn agt-filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-bold bg-slate-900 text-white shadow-xs transition-all';
         currentType = btn.getAttribute('data-type');
         applyFilters();
       });
@@ -1017,9 +1034,9 @@
     sizeButtons.forEach(btn => {
       btn.addEventListener('click', () => {
         sizeButtons.forEach(b => {
-          b.className = 'filter-size-btn px-3 py-1 rounded-md bg-white border border-slate-200 text-slate-600 hover:border-green-500 hover:text-green-600 transition-all';
+          b.className = 'filter-size-btn agt-filter-btn px-3 py-1 rounded-md bg-white border border-slate-200 text-slate-600 hover:border-green-500 hover:text-green-600 transition-all';
         });
-        btn.className = 'filter-size-btn px-3 py-1 rounded-md bg-green-600 text-white font-bold transition-all';
+        btn.className = 'filter-size-btn agt-filter-btn px-3 py-1 rounded-md bg-green-600 text-white font-bold transition-all';
         currentSize = btn.getAttribute('data-size');
         applyFilters();
       });

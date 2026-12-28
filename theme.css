@@ -1,0 +1,541 @@
+/* ==========================================================================
+   Aero Green Techs — Unified Light & Dark Theme Stylesheet
+   Palette (Dark Mode):
+   - Deep Navy Base:        #0b1120
+   - Alternating Section:   #0f172a
+   - Elevated Card/Panel:   #1e293b (lighter than base)
+   - Nested Surface/Input:  #0f172a / #26334a
+   - Near-White Text:       #f8fafc / #e2e8f0
+   - Muted Readable Text:   #cbd5e1 (high WCAG contrast >= 6.5:1)
+   - Green Accent:          #22c55e / #4ade80 (text) & #15803d (solid button)
+   ========================================================================== */
+
+:root {
+  color-scheme: light;
+}
+
+html {
+  overflow-y: scroll;
+}
+
+body,
+button,
+input,
+select,
+textarea {
+  font-family: 'Prompt', 'Inter', sans-serif;
+}
+
+/* Accessible focus ring across both themes */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid #22c55e;
+  outline-offset: 2px;
+}
+
+/* Light mode contrast safeguard for muted text & primary green buttons */
+html:not(.dark) .text-slate-400 {
+  color: #475569;
+}
+
+html:not(.dark) header .text-slate-400,
+html:not(.dark) footer .text-slate-400 {
+  color: #475569;
+}
+
+html:not(.dark) .bg-green-600,
+html:not(.dark) .bg-emerald-600 {
+  background-color: #15803d;
+}
+
+html:not(.dark) .bg-green-600:hover,
+html:not(.dark) .bg-emerald-600:hover {
+  background-color: #166534;
+}
+
+html:not(.dark) .text-green-600,
+html:not(.dark) .text-emerald-600 {
+  color: #15803d;
+}
+
+/* Keep white text on dark heroes / dark cards in light mode crisp */
+html:not(.dark) .bg-slate-900 .text-slate-400,
+html:not(.dark) .bg-slate-950 .text-slate-400,
+html:not(.dark) .bg-slate-900 .text-slate-300,
+html:not(.dark) .bg-slate-950 .text-slate-300 {
+  color: #cbd5e1;
+}
+
+/* ==========================================================================
+   DARK MODE (html.dark)
+   ========================================================================== */
+html.dark {
+  color-scheme: dark;
+  background-color: #0b1120;
+}
+
+html.dark body {
+  background-color: #0b1120 !important;
+  color: #f1f5f9 !important;
+}
+
+html.dark main {
+  background-color: #0b1120;
+  color: #f1f5f9;
+}
+
+/* Header & Navigation */
+html.dark header {
+  background-color: rgba(11, 17, 32, 0.94) !important;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border-color: #1e293b !important;
+}
+
+html.dark header a.text-slate-700,
+html.dark header a.text-slate-800,
+html.dark header a.text-slate-900,
+html.dark header span.text-slate-900 {
+  color: #f1f5f9 !important;
+}
+
+html.dark header a.text-slate-600,
+html.dark header span.text-slate-400 {
+  color: #cbd5e1 !important;
+}
+
+html.dark header a:hover,
+html.dark header a.hover\:text-green-600:hover {
+  color: #4ade80 !important;
+}
+
+html.dark header a.text-green-600 {
+  color: #4ade80 !important;
+  border-color: #22c55e !important;
+}
+
+/* Header icon buttons & theme toggle */
+html.dark header .rounded-full.border,
+html.dark .agt-theme-toggle {
+  background-color: #1e293b !important;
+  border-color: #334155 !important;
+  color: #f1f5f9 !important;
+}
+
+html.dark header .rounded-full.border:hover,
+html.dark .agt-theme-toggle:hover {
+  border-color: #22c55e !important;
+  color: #4ade80 !important;
+  background-color: #26334a !important;
+}
+
+/* Mega Menu Dropdown */
+html.dark header nav .group > div.bg-white {
+  background-color: #162032 !important;
+  border-color: #334155 !important;
+  box-shadow: 0 24px 48px rgba(0, 0, 0, 0.55) !important;
+}
+
+html.dark header nav .group > div.bg-white a.text-slate-900,
+html.dark header nav .group > div.bg-white a.text-slate-600 {
+  color: #e2e8f0 !important;
+}
+
+html.dark header nav .group > div.bg-white a:hover {
+  color: #4ade80 !important;
+}
+
+/* Mobile Menu Drawer */
+html.dark #mobile-menu {
+  background-color: #0f172a !important;
+  border-color: #1e293b !important;
+}
+
+html.dark #mobile-menu a.text-slate-800,
+html.dark #mobile-menu a.text-slate-700,
+html.dark #mobile-menu a.text-slate-600 {
+  color: #e2e8f0 !important;
+}
+
+html.dark #mobile-menu a.bg-green-50 {
+  background-color: #064e3b !important;
+  color: #6ee7b7 !important;
+}
+
+html.dark #mobile-menu a.bg-green-50 i {
+  color: #4ade80 !important;
+}
+
+html.dark #mobile-menu .border-slate-100 {
+  border-color: #334155 !important;
+}
+
+html.dark #mobile-menu-btn {
+  color: #f1f5f9 !important;
+}
+
+html.dark #mobile-menu-btn:hover {
+  background-color: #1e293b !important;
+  color: #4ade80 !important;
+}
+
+/* Alternating Sections on Navy Base */
+html.dark main > section:nth-of-type(odd),
+html.dark body > section:nth-of-type(odd) {
+  background-color: #0b1120 !important;
+  border-color: #1e293b !important;
+}
+
+html.dark main > section:nth-of-type(even),
+html.dark body > section:nth-of-type(even) {
+  background-color: #0f172a !important;
+  border-color: #1e293b !important;
+}
+
+/* Restore transparent gradient/hero overlays inside sections */
+html.dark section > div.bg-gradient-to-b,
+html.dark section > div.bg-gradient-to-r,
+html.dark section > div.hero-overlay,
+html.dark section .portfolio-overlay {
+  background-color: transparent !important;
+}
+
+/* Cards & Elevated Containers (lighter than #0b1120 / #0f172a background) */
+html.dark .bg-white,
+html.dark .bg-slate-50,
+html.dark [class*="bg-slate-50/"],
+html.dark [class*="bg-white/95"],
+html.dark [class*="bg-white/90"] {
+  background-color: #1e293b !important;
+  border-color: #334155 !important;
+}
+
+html.dark .bg-slate-100 {
+  background-color: #26334a !important;
+  border-color: #334155 !important;
+}
+
+/* Cards nested inside another card get subtle distinction */
+html.dark .bg-white .bg-slate-50,
+html.dark .bg-white .bg-slate-100,
+html.dark .bg-slate-50 .bg-white,
+html.dark .bg-slate-100 .bg-white {
+  background-color: #26334a !important;
+  border-color: #3b4b66 !important;
+}
+
+/* Keep dark showcase/output cards distinct */
+html.dark .bg-slate-900,
+html.dark .bg-slate-950 {
+  background-color: #111c33 !important;
+  border-color: #334155 !important;
+}
+
+/* Specific gradient sections (like solar/wind heroes or sizing boxes) */
+html.dark [class*="from-slate-50"],
+html.dark [class*="from-green-50"],
+html.dark [class*="to-eco-50"],
+html.dark [class*="via-white"] {
+  background-image: none !important;
+  background-color: #0f172a !important;
+}
+
+/* Soft tinted icon/badge/callout boxes */
+html.dark .bg-green-50,
+html.dark [class*="bg-green-50/"],
+html.dark .bg-emerald-50,
+html.dark [class*="bg-emerald-50/"],
+html.dark .bg-eco-50,
+html.dark .bg-green-100,
+html.dark .bg-emerald-100,
+html.dark .bg-eco-100 {
+  background-color: #064e3b !important;
+  border-color: #10b981 !important;
+  color: #a7f3d0 !important;
+}
+
+html.dark .bg-amber-50,
+html.dark .bg-amber-100 {
+  background-color: rgba(120, 53, 15, 0.45) !important;
+  border-color: rgba(245, 158, 11, 0.45) !important;
+  color: #fde68a !important;
+}
+
+html.dark .bg-blue-50,
+html.dark .bg-blue-100 {
+  background-color: rgba(30, 58, 138, 0.45) !important;
+  border-color: rgba(96, 165, 250, 0.45) !important;
+  color: #bfdbfe !important;
+}
+
+html.dark .bg-purple-50,
+html.dark .bg-purple-100 {
+  background-color: rgba(88, 28, 135, 0.45) !important;
+  border-color: rgba(192, 132, 252, 0.45) !important;
+  color: #e9d5ff !important;
+}
+
+html.dark .bg-teal-50,
+html.dark .bg-teal-100 {
+  background-color: rgba(19, 78, 74, 0.55) !important;
+  border-color: rgba(45, 212, 191, 0.45) !important;
+  color: #99f6e4 !important;
+}
+
+/* Text Colors in Dark Mode (near-white primary + high-contrast secondary) */
+html.dark h1,
+html.dark h2,
+html.dark h3,
+html.dark h4,
+html.dark h5,
+html.dark h6,
+html.dark .text-slate-900,
+html.dark .text-slate-800 {
+  color: #f8fafc !important;
+}
+
+html.dark .text-slate-700 {
+  color: #e2e8f0 !important;
+}
+
+html.dark .text-slate-600,
+html.dark .text-slate-500,
+html.dark .text-slate-400 {
+  color: #cbd5e1 !important;
+}
+
+html.dark .text-green-600,
+html.dark .text-green-700,
+html.dark .text-emerald-600,
+html.dark .text-emerald-700,
+html.dark .text-eco-600,
+html.dark .text-eco-700 {
+  color: #4ade80 !important;
+}
+
+html.dark .text-amber-600,
+html.dark .text-amber-700 {
+  color: #fbbf24 !important;
+}
+
+/* Keep button text white on solid green/dark buttons */
+html.dark .bg-green-600,
+html.dark .bg-emerald-600,
+html.dark .bg-eco-600,
+html.dark .bg-emerald-500 {
+  background-color: #15803d !important;
+  color: #ffffff !important;
+}
+
+html.dark .bg-green-600:hover,
+html.dark .bg-emerald-600:hover,
+html.dark .bg-eco-600:hover,
+html.dark .bg-emerald-500:hover {
+  background-color: #166534 !important;
+  color: #ffffff !important;
+}
+
+html.dark .bg-green-600 *,
+html.dark .bg-emerald-600 *,
+html.dark .bg-eco-600 *,
+html.dark .bg-emerald-500 * {
+  color: #ffffff !important;
+}
+
+/* Bright green pill/CTA with dark text (e.g. tax-calculator CTA) */
+html.dark .bg-green-400 {
+  background-color: #4ade80 !important;
+  color: #052e16 !important;
+}
+
+html.dark .bg-green-400 * {
+  color: #052e16 !important;
+}
+
+/* Hero white CTA button on dark hero */
+html.dark a.bg-white.text-slate-900,
+html.dark button.bg-white.text-slate-900 {
+  background-color: #f8fafc !important;
+  color: #0f172a !important;
+}
+
+html.dark a.bg-white.text-slate-900:hover,
+html.dark button.bg-white.text-slate-900:hover {
+  background-color: #e2e8f0 !important;
+  color: #0f172a !important;
+}
+
+/* Borders */
+html.dark .border-slate-100,
+html.dark .border-slate-200,
+html.dark [class*="border-slate-200/"],
+html.dark .border-slate-300,
+html.dark .border-gray-100,
+html.dark .border-gray-200 {
+  border-color: #334155 !important;
+}
+
+html.dark .border-green-200,
+html.dark .border-emerald-200,
+html.dark .border-eco-200 {
+  border-color: #10b981 !important;
+}
+
+/* Tables */
+html.dark table {
+  background-color: #1e293b !important;
+  border-color: #334155 !important;
+}
+
+html.dark thead tr,
+html.dark th {
+  background-color: #162032 !important;
+  color: #f8fafc !important;
+  border-color: #334155 !important;
+}
+
+html.dark tbody tr:nth-child(odd) {
+  background-color: #1e293b !important;
+}
+
+html.dark tbody tr:nth-child(even) {
+  background-color: #162032 !important;
+}
+
+html.dark td {
+  color: #e2e8f0 !important;
+  border-color: #334155 !important;
+}
+
+/* Forms: Inputs, Selects, Textareas, Placeholders */
+html.dark input,
+html.dark select,
+html.dark textarea {
+  background-color: #0f172a !important;
+  border-color: #475569 !important;
+  color: #f8fafc !important;
+}
+
+html.dark input::placeholder,
+html.dark textarea::placeholder {
+  color: #94a3b8 !important;
+  opacity: 1;
+}
+
+html.dark option {
+  background-color: #0f172a;
+  color: #f8fafc;
+}
+
+html.dark label {
+  color: #e2e8f0 !important;
+}
+
+/* FAQ & Interactive Hover States */
+html.dark .faq-item,
+html.dark .faq-toggle,
+html.dark .faq-btn {
+  color: #f8fafc !important;
+}
+
+html.dark .hover\:bg-slate-50:hover,
+html.dark .hover\:bg-slate-100:hover,
+html.dark .hover\:bg-slate-200:hover {
+  background-color: #26334a !important;
+}
+
+/* Portfolio Filter Buttons (including JS-overwritten classes) */
+html.dark .filter-type-btn.bg-slate-900,
+html.dark .filter-size-btn.bg-green-600 {
+  background-color: #15803d !important;
+  border-color: #22c55e !important;
+  color: #ffffff !important;
+}
+
+html.dark .filter-type-btn.bg-white,
+html.dark .filter-size-btn.bg-white {
+  background-color: #1e293b !important;
+  border-color: #475569 !important;
+  color: #e2e8f0 !important;
+}
+
+/* Transparent Product Images Studio Backdrop in Dark Mode */
+html.dark .product-img-box,
+html.dark .product-box-bg,
+html.dark .agt-img-stage {
+  background: radial-gradient(circle at 50% 45%, #334155 0%, #1e293b 65%, #0f172a 100%) !important;
+  border: 1px solid rgba(148, 163, 184, 0.25) !important;
+  box-shadow: 0 20px 35px -10px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.08) !important;
+}
+
+html.dark .product-img-box img,
+html.dark .product-box-bg img,
+html.dark .agt-img-stage img {
+  filter: drop-shadow(0 18px 26px rgba(0, 0, 0, 0.65));
+}
+
+/* Floating Action & Social Buttons */
+html.dark .fixed .bg-slate-900,
+html.dark #backToTopBtn {
+  background-color: #1e293b !important;
+  border: 1px solid #475569 !important;
+  color: #f8fafc !important;
+}
+
+html.dark .fixed .bg-slate-900:hover,
+html.dark #backToTopBtn:hover {
+  background-color: #334155 !important;
+  border-color: #22c55e !important;
+}
+
+/* Footer */
+html.dark footer {
+  background-color: #070b14 !important;
+  border-color: #1e293b !important;
+  color: #cbd5e1 !important;
+}
+
+html.dark footer h4,
+html.dark footer strong,
+html.dark footer .text-slate-900 {
+  color: #f8fafc !important;
+}
+
+html.dark footer a:hover {
+  color: #4ade80 !important;
+}
+
+/* AGT fix: service icons */
+html.dark .bg-green-100\/70 {
+  background-color: #052e1c !important;
+  border: 1px solid #22c55e !important;
+  color: #4ade80 !important;
+}
+html.dark .group:hover .bg-green-100\/70 {
+  background-color: #15803d !important;
+  color: #ffffff !important;
+}
+
+/* AGT fix: portfolio contrast */
+html.dark .agt-muted { color: #e2e8f0 !important; }
+html.dark .agt-filter-panel {
+  background-color: #1e293b !important;
+  border: 1px solid #64748b !important;
+}
+html.dark .agt-filter-panel input {
+  background-color: #0f172a !important;
+  border: 1px solid #94a3b8 !important;
+  color: #ffffff !important;
+}
+html.dark .agt-filter-panel input::placeholder {
+  color: #cbd5e1 !important;
+  opacity: 1;
+}
+html.dark .agt-filter-btn:not([class*="bg-green-"]):not(.bg-slate-900) {
+  background-color: #0f172a !important;
+  border: 1px solid #94a3b8 !important;
+  color: #f8fafc !important;
+}

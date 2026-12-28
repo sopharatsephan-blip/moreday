@@ -3,11 +3,34 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem('agt-theme');
+        var d = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+        if (t === 'dark' || (!t && d)) {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) {}
+    })();
+  </script>
   <title>เกี่ยวกับเรา | บริษัท แอโร กรีน เทคส์ จำกัด</title>
   <meta name="description" content="เกี่ยวกับบริษัท แอโร กรีน เทคส์ จำกัด ผู้เชี่ยวชาญโซลาร์เซลล์ แบตเตอรี่ ESS และกังหันลมผลิตไฟฟ้า สำนักงานใหญ่ จ.สงขลา" />
   <link rel="icon" href="favicon.ico" />
   <link rel="apple-touch-icon" href="apple-touch-icon.png" />
   <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Prompt', 'Inter', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
   <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700;800;900&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
   <style>
@@ -20,6 +43,8 @@
     .card-hover { transition: transform 0.3s ease, box-shadow 0.3s ease; }
     .card-hover:hover { transform: translateY(-4px); box-shadow: 0 20px 40px rgba(0,0,0,0.12); }
   </style>
+  <link rel="stylesheet" href="theme.css" />
+  <script src="theme.js" defer></script>
 </head>
 <body class="bg-white text-slate-800 flex flex-col min-h-screen">
 
@@ -325,9 +350,12 @@
 
         <!-- Right Side: Phone Icon Only (EV Power Energy Style) -->
         <div class="flex items-center gap-2.5 flex-shrink-0">
-          <a href="tel:074000000" class="w-9 h-9 rounded-full border border-slate-200 flex items-center justify-center text-slate-600 hover:border-green-600 hover:text-green-600 hover:bg-green-50/50 transition-colors flex-shrink-0 shadow-xs" title="โทรสอบถาม 074-XXX-XXX" aria-label="โทรสอบถาม">
+          <a href="tel:0922541196" class="w-9 h-9 rounded-full border border-slate-200 flex items-center justify-center text-slate-600 hover:border-green-600 hover:text-green-600 hover:bg-green-50/50 transition-colors flex-shrink-0 shadow-xs" title="โทรสอบถาม 092-254-1196" aria-label="โทรสอบถาม">
             <i class="fa-solid fa-phone text-xs"></i>
           </a>
+          <button id="theme-toggle-desktop" type="button" data-theme-toggle class="agt-theme-toggle w-9 h-9 rounded-full border border-slate-200 flex items-center justify-center text-slate-600 hover:border-green-600 hover:text-green-600 hover:bg-green-50/50 transition-colors flex-shrink-0 shadow-xs" title="สลับเป็นโหมดมืด" aria-label="สลับโหมดสว่าง/มืด" aria-pressed="false">
+            <i data-theme-icon class="fa-solid fa-moon text-xs"></i>
+          </button>
 
           <!-- Mobile Menu Toggle Button -->
           <button id="mobile-menu-btn" type="button" class="lg:hidden p-2 rounded-xl text-slate-700 hover:text-green-600 hover:bg-slate-100 focus:outline-none transition-colors" aria-label="เปิดเมนู">
@@ -404,6 +432,10 @@
       </div>
 
       <div class="pt-4 border-t border-slate-100 space-y-3">
+                <button id="theme-toggle-mobile" type="button" data-theme-toggle class="agt-theme-toggle w-full py-2.5 px-4 rounded-xl border border-slate-200 flex items-center justify-center gap-2 text-sm font-semibold text-slate-700 hover:border-green-600 hover:text-green-600 transition-colors" aria-label="สลับโหมดสว่าง/มืด" aria-pressed="false">
+          <i data-theme-icon class="fa-solid fa-moon text-xs"></i>
+          <span data-theme-label>สลับโหมดสว่าง/มืด</span>
+        </button>
         <a href="services.html#survey-form" class="block w-full py-3 text-center rounded-xl bg-green-600 text-white font-bold text-sm shadow-md">
           ขอใบเสนอราคาฟรี
         </a>
@@ -616,7 +648,8 @@
   </section>
 
   <!-- ===== SECTION 4: CERTIFICATIONS & AWARDS ===== -->
-  <section class="py-20 bg-white">
+  <!-- Hidden pending supporting documents -->
+  <section class="hidden py-20 bg-white" aria-hidden="true">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="text-center mb-14">
         <span class="inline-block text-green-600 text-xs font-bold tracking-widest uppercase mb-3">🏆 CERTIFICATIONS & AWARDS</span>
@@ -798,7 +831,14 @@
               <i class="fa-solid fa-phone text-green-600 mt-0.5 w-4"></i>
               <div>
                 <p class="text-xs text-slate-400 font-semibold uppercase tracking-wider">โทรศัพท์</p>
-                <p class="text-sm font-semibold text-slate-700">074-XXX-XXX</p>
+                <a href="tel:0922541196" class="text-sm font-semibold text-slate-700 hover:text-green-600 transition-colors">092-254-1196</a>
+              </div>
+            </div>
+            <div class="flex items-start gap-3">
+              <i class="fa-solid fa-envelope text-green-600 mt-0.5 w-4"></i>
+              <div>
+                <p class="text-xs text-slate-400 font-semibold uppercase tracking-wider">อีเมล</p>
+                <a href="mailto:pakhawat.ins@gmail.com" class="text-sm font-semibold text-slate-700 hover:text-green-600 transition-colors break-all">pakhawat.ins@gmail.com</a>
               </div>
             </div>
             <div class="flex items-start gap-3">
@@ -924,8 +964,11 @@
             <a href="https://line.me" target="_blank" class="flex items-center gap-2 px-4 py-2 rounded-full bg-green-600/80 hover:bg-green-500 text-white text-xs font-semibold transition-colors">
               <i class="fa-brands fa-line"></i> LINE OA
             </a>
-            <a href="tel:074000000" class="flex items-center gap-2 px-4 py-2 rounded-full bg-white/10 hover:bg-white/20 text-white text-xs font-semibold transition-colors">
-              <i class="fa-solid fa-phone"></i> 074-XXX-XXX
+            <a href="tel:0922541196" class="flex items-center gap-2 px-4 py-2 rounded-full bg-white/10 hover:bg-white/20 text-white text-xs font-semibold transition-colors">
+              <i class="fa-solid fa-phone"></i> 092-254-1196
+            </a>
+            <a href="mailto:pakhawat.ins@gmail.com" class="flex items-center gap-2 px-4 py-2 rounded-full bg-white/10 hover:bg-white/20 text-white text-xs font-semibold transition-colors">
+              <i class="fa-solid fa-envelope"></i> pakhawat.ins@gmail.com
             </a>
           </div>
         </div>
@@ -952,7 +995,7 @@
           </button>
           <div class="faq-answer px-6">
             <p class="text-sm text-slate-500 leading-relaxed pb-5">
-              สำนักงานใหญ่ตั้งอยู่ที่ 9/1136 ซอย แสนสิริ ตำบลคอหงส์ อำเภอหาดใหญ่ จังหวัดสงขลา สามารถติดต่อได้ที่โทร 074-XXX-XXX,
+              สำนักงานใหญ่ตั้งอยู่ที่ 9/1136 ซอย แสนสิริ ตำบลคอหงส์ อำเภอหาดใหญ่ จังหวัดสงขลา สามารถติดต่อได้ที่โทร 092-254-1196, อีเมล pakhawat.ins@gmail.com,
               LINE OA: @aerogreentechs หรือส่งข้อความผ่านแบบฟอร์มด้านบน ทีมงานพร้อมตอบสนองภายใน 24 ชั่วโมง
             </p>
           </div>
@@ -1084,11 +1127,15 @@
             </li>
             <li class="flex items-center gap-2.5">
               <i class="fa-solid fa-phone text-green-600"></i>
-              <span>074-XXX-XXX (ฝ่ายบริการลูกค้า)</span>
+              <a href="tel:0922541196" class="hover:text-green-600 transition-colors">092-254-1196 (ฝ่ายบริการลูกค้า)</a>
             </li>
             <li class="flex items-center gap-2.5">
               <i class="fa-brands fa-line text-green-600"></i>
               <span>LINE: @aerogreentechs</span>
+            </li>
+            <li class="flex items-center gap-2.5">
+              <i class="fa-solid fa-envelope text-green-600"></i>
+              <a href="mailto:pakhawat.ins@gmail.com" class="hover:text-green-600 transition-colors break-all">pakhawat.ins@gmail.com</a>
             </li>
             <li class="flex items-center gap-2.5">
               <i class="fa-solid fa-clock text-green-600"></i>
@@ -1161,16 +1208,6 @@
   </div>
 
   <script>
-  // Mobile Menu Toggle
-  const btn = document.getElementById('mobile-menu-btn');
-  const menu = document.getElementById('mobile-menu');
-  const icon = document.getElementById('menu-icon');
-  if (btn && menu) {
-    btn.addEventListener('click', () => {
-      menu.classList.toggle('hidden');
-      icon.className = menu.classList.contains('hidden') ? 'fa-solid fa-bars text-xl' : 'fa-solid fa-xmark text-xl';
-    });
-  }
 
   // FAQ Accordion
   document.querySelectorAll('.faq-btn').forEach(btn => {
@@ -1193,16 +1230,6 @@
     });
   });
 </script>
-
-  <script>
-    const mobileBtn = document.getElementById('mobile-menu-btn');
-    const mobileMenu = document.getElementById('mobile-menu');
-    if (mobileBtn && mobileMenu) {
-      mobileBtn.addEventListener('click', () => {
-        mobileMenu.classList.toggle('hidden');
-      });
-    }
-  </script>
 
 </body>
 </html>

@@ -3,6 +3,17 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem('agt-theme');
+        var d = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+        if (t === 'dark' || (!t && d)) {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) {}
+    })();
+  </script>
   <title>บริษัท แอโร กรีน เทคส์ จำกัด | พลังงานสะอาด เพื่อชีวิตที่ดีกว่า (Aero Green Techs)</title>
   <meta name="description" content="บริษัท แอโร กรีน เทคส์ จำกัด (Aero Green Techs Co., Ltd.) ผู้เชี่ยวชาญด้านการติดตั้งโซลาร์เซลล์ กังหันลม และระบบกักเก็บพลังงานแบตเตอรี่ (ESS) ครบวงจร">
 
@@ -16,6 +27,7 @@
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = {
+      darkMode: 'class',
       theme: {
         extend: {
           fontFamily: {
@@ -48,6 +60,8 @@
       transform: scale(1.06);
     }
   </style>
+  <link rel="stylesheet" href="theme.css" />
+  <script src="theme.js" defer></script>
 </head>
 
 <body class="bg-white text-slate-800 antialiased flex flex-col min-h-screen">
@@ -363,9 +377,12 @@
 
         <!-- Right Side: Phone Icon Only (EV Power Energy Style) -->
         <div class="flex items-center gap-2.5 flex-shrink-0">
-          <a href="tel:074000000" class="w-9 h-9 rounded-full border border-slate-200 flex items-center justify-center text-slate-600 hover:border-green-600 hover:text-green-600 hover:bg-green-50/50 transition-colors flex-shrink-0 shadow-xs" title="โทรสอบถาม 074-XXX-XXX" aria-label="โทรสอบถาม">
+          <a href="tel:0922541196" class="w-9 h-9 rounded-full border border-slate-200 flex items-center justify-center text-slate-600 hover:border-green-600 hover:text-green-600 hover:bg-green-50/50 transition-colors flex-shrink-0 shadow-xs" title="โทรสอบถาม 092-254-1196" aria-label="โทรสอบถาม">
             <i class="fa-solid fa-phone text-xs"></i>
           </a>
+          <button id="theme-toggle-desktop" type="button" data-theme-toggle class="agt-theme-toggle w-9 h-9 rounded-full border border-slate-200 flex items-center justify-center text-slate-600 hover:border-green-600 hover:text-green-600 hover:bg-green-50/50 transition-colors flex-shrink-0 shadow-xs" title="สลับเป็นโหมดมืด" aria-label="สลับโหมดสว่าง/มืด" aria-pressed="false">
+            <i data-theme-icon class="fa-solid fa-moon text-xs"></i>
+          </button>
 
           <!-- Mobile Menu Toggle Button -->
           <button id="mobile-menu-btn" type="button" class="lg:hidden p-2 rounded-xl text-slate-700 hover:text-green-600 hover:bg-slate-100 focus:outline-none transition-colors" aria-label="เปิดเมนู">
@@ -442,6 +459,10 @@
       </div>
 
       <div class="pt-4 border-t border-slate-100 space-y-3">
+                <button id="theme-toggle-mobile" type="button" data-theme-toggle class="agt-theme-toggle w-full py-2.5 px-4 rounded-xl border border-slate-200 flex items-center justify-center gap-2 text-sm font-semibold text-slate-700 hover:border-green-600 hover:text-green-600 transition-colors" aria-label="สลับโหมดสว่าง/มืด" aria-pressed="false">
+          <i data-theme-icon class="fa-solid fa-moon text-xs"></i>
+          <span data-theme-label>สลับโหมดสว่าง/มืด</span>
+        </button>
         <a href="services.html#survey-form" class="block w-full py-3 text-center rounded-xl bg-green-600 text-white font-bold text-sm shadow-md">
           ขอใบเสนอราคาฟรี
         </a>
@@ -666,7 +687,8 @@
   <!-- ================================================================= -->
   <!-- SECTION 4: การแต่งตั้ง ใบรับรอง และรางวัล (CERTIFICATIONS & AWARDS) -->
   <!-- ================================================================= -->
-  <section class="py-20 bg-slate-50/70 border-b border-slate-100">
+  <!-- Hidden pending supporting documents -->
+  <section class="hidden py-20 bg-slate-50/70 border-b border-slate-100" aria-hidden="true">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       
       <div class="text-center max-w-3xl mx-auto mb-14 space-y-3">
@@ -895,14 +917,6 @@
             <p class="text-xs text-slate-300 mt-1">ประหยัดพื้นที่ ติดตั้งสวยงาม</p>
           </div>
         </div>
-            <i class="fa-solid fa-arrow-up-right-from-square"></i>
-          </div>
-          <div class="portfolio-overlay absolute inset-0 bg-gradient-to-t from-slate-950/85 via-slate-950/40 to-transparent opacity-0 transition-opacity duration-300 p-5 flex flex-col justify-end text-white">
-            <span class="text-[11px] font-bold text-green-400 uppercase tracking-wide">โฮมออฟฟิศ • ตรัง</span>
-            <h4 class="font-bold text-sm sm:text-base leading-snug">Moreday 5kWh Wall Battery</h4>
-            <p class="text-xs text-slate-300 mt-1">ประหยัดพื้นที่ ติดตั้งสวยงาม</p>
-          </div>
-        </div>
 
       </div>
 
@@ -1030,7 +1044,11 @@
           <div class="pt-2 border-t border-slate-100 flex flex-wrap items-center justify-between text-xs sm:text-sm text-slate-600 gap-3">
             <div class="flex items-center gap-2">
               <i class="fa-solid fa-phone text-green-600"></i>
-              <span class="font-bold text-slate-800">โทร: 074-XXX-XXX / 08X-XXX-XXXX</span>
+              <a href="tel:0922541196" class="font-bold text-slate-800 hover:text-green-600 transition-colors">โทร: 092-254-1196</a>
+            </div>
+            <div class="flex items-center gap-2">
+              <i class="fa-solid fa-envelope text-green-600"></i>
+              <a href="mailto:pakhawat.ins@gmail.com" class="hover:text-green-600 transition-colors">pakhawat.ins@gmail.com</a>
             </div>
             <div class="flex items-center gap-2">
               <i class="fa-brands fa-line text-green-600 text-lg"></i>
@@ -1200,11 +1218,15 @@
             </li>
             <li class="flex items-center gap-2.5">
               <i class="fa-solid fa-phone text-green-600"></i>
-              <span>074-XXX-XXX (ฝ่ายบริการลูกค้า)</span>
+              <a href="tel:0922541196" class="hover:text-green-600 transition-colors">092-254-1196 (ฝ่ายบริการลูกค้า)</a>
             </li>
             <li class="flex items-center gap-2.5">
               <i class="fa-brands fa-line text-green-600"></i>
               <span>LINE: @aerogreentechs</span>
+            </li>
+            <li class="flex items-center gap-2.5">
+              <i class="fa-solid fa-envelope text-green-600"></i>
+              <a href="mailto:pakhawat.ins@gmail.com" class="hover:text-green-600 transition-colors break-all">pakhawat.ins@gmail.com</a>
             </li>
             <li class="flex items-center gap-2.5">
               <i class="fa-solid fa-clock text-green-600"></i>
@@ -1279,14 +1301,26 @@
   </div>
 
   <script>
-    // Mobile Drawer Toggle
-    const mobileBtn = document.getElementById('mobile-menu-btn');
-    const mobileMenu = document.getElementById('mobile-menu');
-    if (mobileBtn && mobileMenu) {
-      mobileBtn.addEventListener('click', () => {
-        mobileMenu.classList.toggle('hidden');
+
+
+    // Portfolio Filter Pills
+    document.querySelectorAll('#portfolio-filters .filter-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const filter = btn.getAttribute('data-filter');
+        document.querySelectorAll('#portfolio-filters .filter-btn').forEach(b => {
+          b.className = 'filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition-all';
+        });
+        btn.className = 'filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-bold bg-green-600 text-white shadow-sm transition-all';
+        document.querySelectorAll('#portfolio-grid .portfolio-item').forEach(item => {
+          const cat = item.getAttribute('data-cat');
+          if (filter === 'all' || cat === filter) {
+            item.classList.remove('hidden');
+          } else {
+            item.classList.add('hidden');
+          }
+        });
       });
-    }
+    });
 
     // FAQ Accordion with '+' toggle
     document.querySelectorAll('.faq-toggle').forEach(button => {

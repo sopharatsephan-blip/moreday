@@ -3,6 +3,17 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem('agt-theme');
+        var d = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+        if (t === 'dark' || (!t && d)) {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) {}
+    })();
+  </script>
   <title>Moreday MDS-512100 | 51.2V 100Ah (5.12 kWh) Wall-Mounted LiFePO4 Battery | Moreday</title>
   <meta name="description" content="Moreday MDS-512100 แบตเตอรี่ลิเธียมฟอสเฟตติดผนัง 51.2V 100Ah (5.12 kWh) เกรด A อายุการใช้งานกว่า 6,000 รอบ รองรับการสื่อสาร CAN/RS485">
 
@@ -16,6 +27,7 @@
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = {
+      darkMode: 'class',
       theme: {
         extend: {
           fontFamily: {
@@ -46,17 +58,6 @@
   <link rel="icon" href="images/favicon.ico"/>
   <link rel="apple-touch-icon" href="images/apple-touch-icon.png"/>
 
-  <script>
-    // Auto dark mode based on system preference
-    const setDarkMode = (e) => {
-      if (e.matches) { document.documentElement.classList.add('dark'); }
-      else { document.documentElement.classList.remove('dark'); }
-    };
-    const darkMedia = window.matchMedia('(prefers-color-scheme: dark)');
-    setDarkMode(darkMedia);
-    darkMedia.addEventListener('change', setDarkMode);
-  </script>
-
   <style>
     body, button, input, select, textarea {
       font-family: 'Prompt', 'Inter', sans-serif !important;
@@ -64,29 +65,9 @@
     html {
       overflow-y: scroll !important;
     }
-    html.dark body, html.dark main, html.dark section {
-      background-color: #1e293b !important;
-      color: #f8fafc !important;
-    }
-    html.dark header {
-      background-color: rgba(30, 41, 59, 0.95) !important;
-      border-color: #334155 !important;
-    }
-    html.dark footer {
-      background-color: #1e293b !important;
-      border-color: #334155 !important;
-    }
-    html.dark .bg-white, html.dark .bg-slate-50, html.dark [class*="bg-slate-800"] {
-      background-color: #27354a !important;
-      border-color: #334155 !important;
-    }
-    html.dark .text-slate-900, html.dark .text-slate-800 {
-      color: #ffffff !important;
-    }
-    html.dark .text-slate-700, html.dark .text-slate-600 {
-      color: #cbd5e1 !important;
-    }
   </style>
+  <link rel="stylesheet" href="theme.css" />
+  <script src="theme.js" defer></script>
 </head>
 <body class="bg-slate-50 text-slate-800 antialiased dark:bg-slate-900 dark:text-white">
 
@@ -400,9 +381,12 @@
 
         <!-- Right Side: Phone Icon Only (EV Power Energy Style) -->
         <div class="flex items-center gap-2.5 flex-shrink-0">
-          <a href="tel:074000000" class="w-9 h-9 rounded-full border border-slate-200 flex items-center justify-center text-slate-600 hover:border-green-600 hover:text-green-600 hover:bg-green-50/50 transition-colors flex-shrink-0 shadow-xs" title="โทรสอบถาม 074-XXX-XXX" aria-label="โทรสอบถาม">
+          <a href="tel:0922541196" class="w-9 h-9 rounded-full border border-slate-200 flex items-center justify-center text-slate-600 hover:border-green-600 hover:text-green-600 hover:bg-green-50/50 transition-colors flex-shrink-0 shadow-xs" title="โทรสอบถาม 092-254-1196" aria-label="โทรสอบถาม">
             <i class="fa-solid fa-phone text-xs"></i>
           </a>
+          <button id="theme-toggle-desktop" type="button" data-theme-toggle class="agt-theme-toggle w-9 h-9 rounded-full border border-slate-200 flex items-center justify-center text-slate-600 hover:border-green-600 hover:text-green-600 hover:bg-green-50/50 transition-colors flex-shrink-0 shadow-xs" title="สลับเป็นโหมดมืด" aria-label="สลับโหมดสว่าง/มืด" aria-pressed="false">
+            <i data-theme-icon class="fa-solid fa-moon text-xs"></i>
+          </button>
 
           <!-- Mobile Menu Toggle Button -->
           <button id="mobile-menu-btn" type="button" class="lg:hidden p-2 rounded-xl text-slate-700 hover:text-green-600 hover:bg-slate-100 focus:outline-none transition-colors" aria-label="เปิดเมนู">
@@ -479,6 +463,10 @@
       </div>
 
       <div class="pt-4 border-t border-slate-100 space-y-3">
+                <button id="theme-toggle-mobile" type="button" data-theme-toggle class="agt-theme-toggle w-full py-2.5 px-4 rounded-xl border border-slate-200 flex items-center justify-center gap-2 text-sm font-semibold text-slate-700 hover:border-green-600 hover:text-green-600 transition-colors" aria-label="สลับโหมดสว่าง/มืด" aria-pressed="false">
+          <i data-theme-icon class="fa-solid fa-moon text-xs"></i>
+          <span data-theme-label>สลับโหมดสว่าง/มืด</span>
+        </button>
         <a href="services.html#survey-form" class="block w-full py-3 text-center rounded-xl bg-green-600 text-white font-bold text-sm shadow-md">
           ขอใบเสนอราคาฟรี
         </a>
@@ -725,11 +713,15 @@
             </li>
             <li class="flex items-center gap-2.5">
               <i class="fa-solid fa-phone text-green-600"></i>
-              <span>074-XXX-XXX (ฝ่ายบริการลูกค้า)</span>
+              <a href="tel:0922541196" class="hover:text-green-600 transition-colors">092-254-1196 (ฝ่ายบริการลูกค้า)</a>
             </li>
             <li class="flex items-center gap-2.5">
               <i class="fa-brands fa-line text-green-600"></i>
               <span>LINE: @aerogreentechs</span>
+            </li>
+            <li class="flex items-center gap-2.5">
+              <i class="fa-solid fa-envelope text-green-600"></i>
+              <a href="mailto:pakhawat.ins@gmail.com" class="hover:text-green-600 transition-colors break-all">pakhawat.ins@gmail.com</a>
             </li>
             <li class="flex items-center gap-2.5">
               <i class="fa-solid fa-clock text-green-600"></i>
@@ -757,29 +749,15 @@
     </div>
   </footer>
 
-  <!-- FLOATING QUICK ACTION BUTTONS -->
-  <div class="fixed bottom-6 right-6 flex flex-col gap-3 z-40">
+  <!-- FLOATING BACK TO TOP BUTTON -->
+  <div class="fixed z-40" style="right: 4.5rem; bottom: 1.5rem;">
     <button id="backToTopBtn" onclick="window.scrollTo({top: 0, behavior: 'smooth'})" 
       class="hidden w-11 h-11 rounded-full bg-slate-900 text-white shadow-lg flex items-center justify-center hover:bg-slate-800 transition-all hover:scale-110" title="Back to top">
       <i class="fa-solid fa-arrow-up text-sm"></i>
     </button>
-    <a href="contact.html" 
-      class="flex items-center gap-2 px-4 py-3 rounded-full bg-emerald-600 text-white font-bold text-sm shadow-2xl shadow-emerald-600/40 ring-4 ring-emerald-500/20 hover:bg-emerald-700 transition-all hover:scale-105" title="ติดต่อด่วน">
-      <i class="fa-brands fa-line text-xl"></i>
-      <span class="hidden sm:inline">ติดต่อด่วน</span>
-    </a>
   </div>
 
   <script>
-    // Mobile Drawer Toggle
-    const mobileBtn = document.getElementById('mobileMenuBtn');
-    const mobileMenu = document.getElementById('mobileMenu');
-    if (mobileBtn && mobileMenu) {
-      mobileBtn.addEventListener('click', () => {
-        mobileMenu.classList.toggle('hidden');
-      });
-    }
-
     // Back to top scroll button
     const backToTopBtn = document.getElementById('backToTopBtn');
     if (backToTopBtn) {
@@ -804,38 +782,7 @@
       }
     }
   </script>
-
-
-  <!-- FLOATING QUICK ACTION BUTTONS -->
-  <div class="fixed bottom-6 right-6 flex flex-col gap-3 z-40">
-    <button id="backToTopBtn" onclick="window.scrollTo({top: 0, behavior: 'smooth'})" class="hidden w-12 h-12 rounded-full bg-slate-900 text-white shadow-lg flex items-center justify-center hover:bg-slate-800 transition-all hover:scale-110" title="Back to top">
-      <i class="fa-solid fa-arrow-up"></i>
-    </button>
-    <a href="contact.html" class="w-12 h-12 rounded-full bg-emerald-500 text-white shadow-lg flex items-center justify-center hover:bg-emerald-600 transition-all hover:scale-110" title="ติดต่อเรา">
-      <i class="fa-solid fa-envelope"></i>
-    </a>
-  </div>
-
-  <script>
-    // Mobile Drawer Toggle
-    const mobileBtn = document.getElementById('mobileMenuBtn');
-    const mobileMenu = document.getElementById('mobileMenu');
-    if (mobileBtn && mobileMenu) {
-      mobileBtn.addEventListener('click', () => {
-        mobileMenu.classList.toggle('hidden');
-      });
-    }
-
-    // Back to top scroll listener
-    const backToTopBtn = document.getElementById('backToTopBtn');
-    window.addEventListener('scroll', () => {
-      if (window.scrollY > 300) {
-        backToTopBtn.classList.remove('hidden');
-      } else {
-        backToTopBtn.classList.add('hidden');
-      }
-    });
-  </script>
+  <script src="social.js"></script>
 </body>
 </html>
 

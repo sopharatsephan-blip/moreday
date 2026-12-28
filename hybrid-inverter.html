@@ -3,6 +3,17 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem('agt-theme');
+        var d = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+        if (t === 'dark' || (!t && d)) {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) {}
+    })();
+  </script>
   <title>Hybrid Solar Inverter QD Series | Moreday</title>
   <meta name="description" content="Moreday QD Series Hybrid Solar Inverter 3.6kW, 6.2kW, 11kW Pure Sine Wave PF 1.0 พร้อมการสื่อสาร BMS และ WiFi">
 
@@ -16,6 +27,7 @@
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = {
+      darkMode: 'class',
       theme: {
         extend: {
           fontFamily: {
@@ -55,16 +67,6 @@
   "name": "Moreday Solar"
 }
 </script>
-<script>
-  // Auto dark mode based on system preference
-  const setDarkMode = (e) => {
-    if (e.matches) { document.documentElement.classList.add('dark'); }
-    else { document.documentElement.classList.remove('dark'); }
-  };
-  const darkMedia = window.matchMedia('(prefers-color-scheme: dark)');
-  setDarkMode(darkMedia);
-  darkMedia.addEventListener('change', setDarkMode);
-</script>
 <style>
   /* ฟอนต์หลักของทั้งเว็บไซต์ (Prompt + Inter) */
   body, button, input, select, textarea {
@@ -75,260 +77,9 @@
   html {
     overflow-y: scroll !important;
   }
-
-  /* 1. บังคับพื้นหลังโหมดมืดให้ออกโทนสว่างนุ่มตา (Soft Slate Navy) */
-  html.dark body, 
-  html.dark main, 
-  html.dark section {
-    background-color: #1e293b !important;
-    color: #f8fafc !important;
-  }
-
-  /* Header & Footer ใน Dark Mode */
-  html.dark header {
-    background-color: rgba(30, 41, 59, 0.95) !important;
-    border-color: #334155 !important;
-  }
-  html.dark footer {
-    background-color: #1e293b !important;
-    border-color: #334155 !important;
-  }
-
-  /* 2. การ์ดสินค้า กล่องข้อมูล และ Container ทุกใบ */
-  html.dark .bg-white, 
-  html.dark .bg-slate-50,
-  html.dark [class*="bg-slate-800"],
-  html.dark [class*="dark:bg-slate-800"] {
-    background-color: #334155 !important;
-    border-color: #475569 !important;
-  }
-
-  /* กล่องรูปภาพสินค้า (Product Image Boxes) */
-  html.dark .product-img-box,
-  html.dark .product-box-bg {
-    background-color: #1e293b !important;
-    border: 1px solid #475569 !important;
-    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.25) !important;
-  }
-
-  /* 3. จัดการสีข้อความใน Dark Mode */
-  html.dark h1, html.dark h2, html.dark h3, html.dark h4, html.dark h5, html.dark h6 {
-    color: #ffffff !important;
-  }
-  html.dark strong, html.dark .font-bold {
-    color: #ffffff !important;
-  }
-  html.dark p, html.dark li {
-    color: #cbd5e1 !important;
-  }
-  html.dark .text-slate-700,
-  html.dark .text-slate-600,
-  html.dark .text-slate-500 {
-    color: #cbd5e1 !important;
-  }
-  html.dark .text-slate-800,
-  html.dark .text-slate-900 {
-    color: #f8fafc !important;
-  }
-
-  /* รายการ Checklist จุดเด่น (Checklist text & icons) */
-  html.dark .checklist-item,
-  html.dark .checklist-item span {
-    color: #e2e8f0 !important;
-  }
-  html.dark .fa-circle-check,
-  html.dark .fa-check {
-    color: #10b981 !important;
-  }
-
-  /* 4. ป้ายกำกับหมวดหมู่ (Badges / Pills) สีเขียวมรกตสดใส */
-  html.dark [class*="bg-eco-100"],
-  html.dark [class*="bg-emerald-100"],
-  html.dark [class*="bg-emerald-950"],
-  html.dark .badge-tag,
-  html.dark .badge-eco {
-    background-color: #064e3b !important;
-    border: 1px solid #10b981 !important;
-    color: #6ee7b7 !important;
-  }
-  html.dark [class*="bg-eco-100"] *,
-  html.dark [class*="bg-emerald-100"] *,
-  html.dark [class*="bg-emerald-950"] *,
-  html.dark .badge-tag *,
-  html.dark .badge-eco * {
-    color: #6ee7b7 !important;
-  }
-
-  /* ป้ายกำกับสีเทา (เช่น 24V System, 48V High Power) */
-  html.dark .badge-slate,
-  html.dark [class*="bg-slate-200"],
-  html.dark [class*="bg-slate-100"] {
-    background-color: #334155 !important;
-    border: 1px solid #475569 !important;
-    color: #f8fafc !important;
-  }
-  html.dark .badge-slate *,
-  html.dark [class*="bg-slate-200"] *,
-  html.dark [class*="bg-slate-100"] * {
-    color: #f8fafc !important;
-  }
-
-  /* 5. ปุ่มรอง (Secondary Buttons เช่น ดูตารางสเปก, ขอใบเสนอราคา 16kWh) */
-  html.dark .btn-secondary,
-  html.dark a.btn-secondary {
-    background-color: #334155 !important;
-    border: 1px solid #64748b !important;
-    color: #ffffff !important;
-  }
-  html.dark .btn-secondary:hover,
-  html.dark a.btn-secondary:hover {
-    background-color: #475569 !important;
-    border-color: #94a3b8 !important;
-    color: #ffffff !important;
-  }
-  html.dark .btn-secondary * {
-    color: #ffffff !important;
-  }
-
-  /* ปุ่มหลัก (Primary Buttons) */
-  html.dark [class*="bg-emerald-600"],
-  html.dark [class*="bg-eco-500"],
-  html.dark button[class*="bg-emerald"] {
-    background-color: #10b981 !important;
-    color: #ffffff !important;
-  }
-  html.dark [class*="bg-emerald-600"] *,
-  html.dark [class*="bg-eco-500"] * {
-    color: #ffffff !important;
-  }
-
-  /* 6. เครื่องคำนวณ Smart Sizing Section (หน้า Home) */
-  html.dark section.sizing-section,
-  html.dark [class*="to-eco-50"] {
-    background: #1e293b !important;
-    background-image: none !important;
-    border-color: #334155 !important;
-  }
-  html.dark #calcSavingsBox {
-    background-color: #064e3b !important;
-    border: 2px solid #10b981 !important;
-  }
-  html.dark #calcSavingsBox * {
-    color: #6ee7b7 !important;
-  }
-
-  /* 7. กล่อง LINE Official (หน้า Contact) */
-  html.dark .line-box,
-  html.dark .bg-eco-50 {
-    background-color: #064e3b !important;
-    border: 1px solid #10b981 !important;
-  }
-  html.dark .line-box *,
-  html.dark .bg-eco-50 * {
-    color: #6ee7b7 !important;
-  }
-  html.dark .line-box p.font-bold,
-  html.dark .bg-eco-50 p.font-bold {
-    color: #ffffff !important;
-  }
-
-  /* 8. ตารางสเปกสินค้า specs.html */
-  html.dark table {
-    background-color: #334155 !important;
-  }
-  html.dark tr:nth-child(even) {
-    background-color: #1e293b !important;
-  }
-  html.dark tr:nth-child(odd) {
-    background-color: #334155 !important;
-  }
-  html.dark td, html.dark th {
-    color: #f8fafc !important;
-    border-color: #475569 !important;
-  }
-
-  /* 9. ช่องกรอกฟอร์มในหน้า contact.html */
-  html.dark input, html.dark select, html.dark textarea {
-    background-color: #0f172a !important;
-    border-color: #475569 !important;
-    color: #ffffff !important;
-  }
-
-  /* ═══════════════════════════════════════════════════════
-     10. VISUAL HIERARCHY — Section Alternating Backgrounds
-     ═══════════════════════════════════════════════════════ */
-  html.dark section:nth-of-type(odd) {
-    background-color: #0f172a !important;
-    border-top: 1px solid rgba(51,65,85,0.7) !important;
-    border-bottom: 1px solid rgba(51,65,85,0.7) !important;
-  }
-  html.dark section:nth-of-type(even) {
-    background-color: #1e293b !important;
-    border-top: 1px solid rgba(51,65,85,0.7) !important;
-    border-bottom: 1px solid rgba(51,65,85,0.7) !important;
-  }
-
-  /* ═══════════════════════════════════════════════════════
-     11. ELEVATED CARDS — Contrast lift from section bg
-     ═══════════════════════════════════════════════════════ */
-  html.dark section:nth-of-type(odd) .bg-white,
-  html.dark section:nth-of-type(odd) .bg-slate-50,
-  html.dark section:nth-of-type(odd) .bg-slate-100 {
-    background-color: #1e293b !important;
-    border: 1px solid #334155 !important;
-    box-shadow: 0 10px 25px -5px rgba(0,0,0,0.3) !important;
-  }
-  html.dark section:nth-of-type(even) .bg-white,
-  html.dark section:nth-of-type(even) .bg-slate-50,
-  html.dark section:nth-of-type(even) .bg-slate-100 {
-    background-color: #334155 !important;
-    border: 1px solid #475569 !important;
-    box-shadow: 0 10px 25px -5px rgba(0,0,0,0.3) !important;
-  }
-
-  /* ═══════════════════════════════════════════════════════
-     12. PRODUCT IMAGE STUDIO BACKDROP & GLOW (DARK MODE)
-     ═══════════════════════════════════════════════════════ */
-  html.dark .product-img-box {
-    background: radial-gradient(circle at 50% 45%, #334155 0%, #1e293b 60%, #0f172a 100%) !important;
-    border-radius: 20px !important;
-    border: 1px solid rgba(148, 163, 184, 0.2) !important;
-    box-shadow: 0 20px 35px -10px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.08), inset 0 0 20px rgba(16, 185, 129, 0.08) !important;
-  }
-  html.dark .product-img-box img {
-    filter: drop-shadow(0 20px 28px rgba(0, 0, 0, 0.6)) !important;
-    transition: transform 0.3s ease, filter 0.3s ease;
-  }
-  html.dark .product-img-box:hover img {
-    filter: drop-shadow(0 25px 32px rgba(0, 0, 0, 0.75)) drop-shadow(0 0 15px rgba(16, 185, 129, 0.3)) !important;
-    transform: scale(1.02);
-  }
-
-  /* กล่องสเปกย่อย 3 ช่องฝั่งขวา (PF 1.0, MPPT Input, การเชื่อมต่อ) */
-  html.dark .inverter-metric-card {
-    background: rgba(30, 41, 59, 0.85) !important;
-    border: 1px solid rgba(71, 85, 105, 0.6) !important;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25) !important;
-  }
-
-  /* ═══════════════════════════════════════════════════════
-     13. NAVBAR — Frosted glass deep slate
-     ═══════════════════════════════════════════════════════ */
-  html.dark header {
-    background-color: rgba(15,23,42,0.92) !important;
-    backdrop-filter: blur(8px) !important;
-    -webkit-backdrop-filter: blur(8px) !important;
-    border-bottom: 1px solid #334155 !important;
-  }
-
-  /* ═══════════════════════════════════════════════════════
-     13. FOOTER — Darkest layer with top divider
-     ═══════════════════════════════════════════════════════ */
-  html.dark footer {
-    background-color: #0b1120 !important;
-    border-top: 1px solid #334155 !important;
-  }
 </style>
+  <link rel="stylesheet" href="theme.css" />
+  <script src="theme.js" defer></script>
 </head>
 <body class="bg-slate-50 text-slate-800 antialiased dark:bg-slate-900 dark:text-white">
 
@@ -642,9 +393,12 @@
 
         <!-- Right Side: Phone Icon Only (EV Power Energy Style) -->
         <div class="flex items-center gap-2.5 flex-shrink-0">
-          <a href="tel:074000000" class="w-9 h-9 rounded-full border border-slate-200 flex items-center justify-center text-slate-600 hover:border-green-600 hover:text-green-600 hover:bg-green-50/50 transition-colors flex-shrink-0 shadow-xs" title="โทรสอบถาม 074-XXX-XXX" aria-label="โทรสอบถาม">
+          <a href="tel:0922541196" class="w-9 h-9 rounded-full border border-slate-200 flex items-center justify-center text-slate-600 hover:border-green-600 hover:text-green-600 hover:bg-green-50/50 transition-colors flex-shrink-0 shadow-xs" title="โทรสอบถาม 092-254-1196" aria-label="โทรสอบถาม">
             <i class="fa-solid fa-phone text-xs"></i>
           </a>
+          <button id="theme-toggle-desktop" type="button" data-theme-toggle class="agt-theme-toggle w-9 h-9 rounded-full border border-slate-200 flex items-center justify-center text-slate-600 hover:border-green-600 hover:text-green-600 hover:bg-green-50/50 transition-colors flex-shrink-0 shadow-xs" title="สลับเป็นโหมดมืด" aria-label="สลับโหมดสว่าง/มืด" aria-pressed="false">
+            <i data-theme-icon class="fa-solid fa-moon text-xs"></i>
+          </button>
 
           <!-- Mobile Menu Toggle Button -->
           <button id="mobile-menu-btn" type="button" class="lg:hidden p-2 rounded-xl text-slate-700 hover:text-green-600 hover:bg-slate-100 focus:outline-none transition-colors" aria-label="เปิดเมนู">
@@ -721,6 +475,10 @@
       </div>
 
       <div class="pt-4 border-t border-slate-100 space-y-3">
+                <button id="theme-toggle-mobile" type="button" data-theme-toggle class="agt-theme-toggle w-full py-2.5 px-4 rounded-xl border border-slate-200 flex items-center justify-center gap-2 text-sm font-semibold text-slate-700 hover:border-green-600 hover:text-green-600 transition-colors" aria-label="สลับโหมดสว่าง/มืด" aria-pressed="false">
+          <i data-theme-icon class="fa-solid fa-moon text-xs"></i>
+          <span data-theme-label>สลับโหมดสว่าง/มืด</span>
+        </button>
         <a href="services.html#survey-form" class="block w-full py-3 text-center rounded-xl bg-green-600 text-white font-bold text-sm shadow-md">
           ขอใบเสนอราคาฟรี
         </a>
@@ -958,11 +716,15 @@
             </li>
             <li class="flex items-center gap-2.5">
               <i class="fa-solid fa-phone text-green-600"></i>
-              <span>074-XXX-XXX (ฝ่ายบริการลูกค้า)</span>
+              <a href="tel:0922541196" class="hover:text-green-600 transition-colors">092-254-1196 (ฝ่ายบริการลูกค้า)</a>
             </li>
             <li class="flex items-center gap-2.5">
               <i class="fa-brands fa-line text-green-600"></i>
               <span>LINE: @aerogreentechs</span>
+            </li>
+            <li class="flex items-center gap-2.5">
+              <i class="fa-solid fa-envelope text-green-600"></i>
+              <a href="mailto:pakhawat.ins@gmail.com" class="hover:text-green-600 transition-colors break-all">pakhawat.ins@gmail.com</a>
             </li>
             <li class="flex items-center gap-2.5">
               <i class="fa-solid fa-clock text-green-600"></i>
@@ -990,29 +752,15 @@
     </div>
   </footer>
 
-  <!-- FLOATING QUICK ACTION BUTTONS -->
-  <div class="fixed bottom-6 right-6 flex flex-col gap-3 z-40">
+  <!-- FLOATING BACK TO TOP BUTTON -->
+  <div class="fixed z-40" style="right: 4.5rem; bottom: 1.5rem;">
     <button id="backToTopBtn" onclick="window.scrollTo({top: 0, behavior: 'smooth'})" 
       class="hidden w-11 h-11 rounded-full bg-slate-900 text-white shadow-lg flex items-center justify-center hover:bg-slate-800 transition-all hover:scale-110" title="Back to top">
       <i class="fa-solid fa-arrow-up text-sm"></i>
     </button>
-    <a href="contact.html" 
-      class="flex items-center gap-2 px-4 py-3 rounded-full bg-emerald-600 text-white font-bold text-sm shadow-2xl shadow-emerald-600/40 ring-4 ring-emerald-500/20 hover:bg-emerald-700 transition-all hover:scale-105" title="ติดต่อด่วน">
-      <i class="fa-brands fa-line text-xl"></i>
-      <span class="hidden sm:inline">ติดต่อด่วน</span>
-    </a>
   </div>
 
   <script>
-    // Mobile Drawer Toggle
-    const mobileBtn = document.getElementById('mobileMenuBtn');
-    const mobileMenu = document.getElementById('mobileMenu');
-    if (mobileBtn && mobileMenu) {
-      mobileBtn.addEventListener('click', () => {
-        mobileMenu.classList.toggle('hidden');
-      });
-    }
-
     // Back to top scroll button
     const backToTopBtn = document.getElementById('backToTopBtn');
     if (backToTopBtn) {
@@ -1037,22 +785,7 @@
       }
     }
   </script>
-
-  <script>
-    const mobileBtn = document.getElementById('mobileMenuBtn');
-    const mobileMenu = document.getElementById('mobileMenu');
-    if (mobileBtn && mobileMenu) {
-      mobileBtn.addEventListener('click', () => {
-        mobileMenu.classList.toggle('hidden');
-      });
-    }
-  </script>
-<button id="backToTop" class="fixed bottom-8 right-8 hidden bg-eco-600 text-white p-3 rounded-full shadow-lg hover:bg-eco-700 transition"><i class="fa-solid fa-arrow-up"></i></button>
-<script>
-const backToTop = document.getElementById('backToTop');
-window.addEventListener('scroll',()=>{if(window.scrollY>300)backToTop.classList.remove('hidden');else backToTop.classList.add('hidden');});
-backToTop.addEventListener('click',()=>{window.scrollTo({top:0,behavior:'smooth'});});
-</script>
+  <script src="social.js"></script>
 </body>
 </html>
 
